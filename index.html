@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agendio — Seu Sistema de Agendamento Online</title>
+<meta name="description" content="Sistema de agendamento online para barbearias, salões, clínicas, personal trainers e muito mais. Seus clientes agendam 24h por dia, direto pelo celular.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070707; --white:#f7f2ea; --gold:#d4a843; --gold2:#f5c842;
+  --rust:#c8440a; --green:#1a9a56; --mid:#555; --smoke:#111;
+  --border:rgba(255,255,255,.07);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;}
+
+/* ── NOISE ── */
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:.4;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;background:rgba(7,7,7,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:4px;color:var(--gold);}
+.nav-cta{background:var(--rust);color:#fff;border:none;padding:9px 20px;border-radius:6px;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;transition:all .2s;letter-spacing:.5px;}
+.nav-cta:hover{background:#e05010;transform:translateY(-1px);}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:100px 24px 60px;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 40%, rgba(200,68,10,.18) 0%, transparent 70%),
+             radial-gradient(ellipse 50% 40% at 80% 70%, rgba(212,168,67,.1) 0%, transparent 60%);
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(212,168,67,.35);background:rgba(212,168,67,.08);
+  padding:7px 16px;border-radius:20px;font-size:12px;color:var(--gold);
+  letter-spacing:1.5px;text-transform:uppercase;font-weight:600;margin-bottom:28px;
+  animation:fadeUp .6s ease both;
+}
+.hero h1{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,10vw,110px);
+  letter-spacing:4px;line-height:.92;margin-bottom:8px;
+  animation:fadeUp .6s .1s ease both;
+}
+.hero h1 em{color:var(--gold);font-style:normal;}
+.hero-sub{
+  font-family:'Syne',sans-serif;font-size:clamp(16px,3vw,22px);
+  color:rgba(247,242,234,.6);max-width:580px;line-height:1.5;margin-bottom:38px;
+  animation:fadeUp .6s .2s ease both;
+}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;animation:fadeUp .6s .3s ease both;}
+.btn-cta{
+  background:var(--rust);color:#fff;border:none;
+  padding:16px 32px;border-radius:8px;
+  font-family:'Syne',sans-serif;font-size:16px;font-weight:700;
+  cursor:pointer;text-decoration:none;transition:all .25s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-cta:hover{background:#e05010;transform:translateY(-2px);box-shadow:0 12px 30px rgba(200,68,10,.4);}
+.btn-secondary{
+  background:transparent;color:var(--white);
+  border:2px solid rgba(255,255,255,.15);
+  padding:16px 32px;border-radius:8px;
+  font-family:'Syne',sans-serif;font-size:15px;font-weight:600;
+  cursor:pointer;text-decoration:none;transition:all .2s;
+}
+.btn-secondary:hover{border-color:rgba(255,255,255,.4);}
+.hero-scroll{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--mid);letter-spacing:2px;text-transform:uppercase;animation:bounce 2s ease-in-out infinite;}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(6px);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── MOCKUP STRIP ── */
+.mockup-strip{
+  background:linear-gradient(180deg,var(--bg) 0%, #0e0e0e 50%, var(--bg) 100%);
+  padding:60px 24px;text-align:center;overflow:hidden;
+}
+.phone-mockup{
+  display:inline-block;width:220px;background:#111;border-radius:32px;
+  border:2px solid #222;overflow:hidden;
+  box-shadow:0 40px 80px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.05);
+  position:relative;margin:0 10px;vertical-align:top;
+  animation:float 3s ease-in-out infinite;
+}
+.phone-mockup:nth-child(2){animation-delay:.5s;margin-top:30px;}
+.phone-mockup:nth-child(3){animation-delay:1s;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.phone-notch{height:20px;background:#080808;border-radius:0 0 12px 12px;width:60px;margin:0 auto 0;}
+.phone-screen{padding:10px;background:#0d0d0d;min-height:360px;}
+.ps-header{background:#1a1a1a;border-radius:8px;padding:8px 10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;}
+.ps-logo{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:2px;color:var(--gold);}
+.ps-hero{background:linear-gradient(135deg,#1a0804,#1e1e1e);border-radius:8px;padding:14px 10px;margin-bottom:8px;text-align:center;}
+.ps-shop{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;color:var(--gold);}
+.ps-name{font-size:9px;color:#888;margin:2px 0 8px;}
+.ps-open{display:inline-flex;align-items:center;gap:4px;background:#0d1e14;border:1px solid #1a5a32;color:#1a9a56;padding:3px 8px;border-radius:10px;font-size:8px;font-weight:600;}
+.ps-dot{width:4px;height:4px;border-radius:50%;background:#1a9a56;}
+.ps-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px;}
+.ps-card{background:#1a1a1a;border-radius:6px;padding:8px 6px;border-left:3px solid var(--rust);}
+.ps-day{font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:1px;color:var(--gold);}
+.ps-count{font-size:8px;color:#666;margin-top:2px;}
+.ps-count span{color:#1a9a56;font-weight:600;}
+.ps-slot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;}
+.ps-slot{background:#1a1a1a;border-radius:4px;padding:5px 2px;text-align:center;font-size:9px;font-weight:600;}
+.ps-slot.sel{border:1px solid var(--gold);color:var(--gold);background:#1e1900;}
+.ps-btn{background:var(--rust);color:#fff;border:none;border-radius:5px;padding:6px;width:100%;font-size:9px;font-weight:700;cursor:default;margin-top:6px;font-family:'Syne',sans-serif;}
+
+/* ── SECTION COMMONS ── */
+section{padding:80px 24px;}
+.section-tag{font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-weight:600;margin-bottom:14px;}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,6vw,64px);letter-spacing:2px;line-height:1;margin-bottom:16px;}
+.section-body{font-size:16px;color:rgba(247,242,234,.6);line-height:1.7;max-width:560px;}
+.container{max-width:1100px;margin:0 auto;}
+.divider-line{height:1px;background:var(--border);margin:0 24px;}
+
+/* ── FOR WHO ── */
+.forwhom{background:#0a0a0a;padding:80px 24px;}
+.forwhom-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;max-width:900px;margin:40px auto 0;}
+.forwhom-card{
+  background:var(--smoke);border:1px solid var(--border);border-radius:14px;
+  padding:20px 16px;text-align:center;transition:all .25s;cursor:default;
+}
+.forwhom-card:hover{border-color:rgba(212,168,67,.3);transform:translateY(-3px);}
+.forwhom-icon{font-size:32px;margin-bottom:10px;}
+.forwhom-label{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:4px;}
+.forwhom-sub{font-size:11px;color:var(--mid);}
+
+/* ── FEATURES ── */
+.features{padding:80px 24px;}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:50px;}
+.feature-card{
+  background:var(--smoke);border:1px solid var(--border);border-radius:16px;
+  padding:26px 22px;transition:all .25s;position:relative;overflow:hidden;
+}
+.feature-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity .3s;}
+.feature-card:hover::before{opacity:1;}
+.feature-card:hover{border-color:rgba(212,168,67,.2);transform:translateY(-3px);}
+.feature-icon{font-size:28px;margin-bottom:14px;}
+.feature-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:8px;}
+.feature-desc{font-size:13px;color:rgba(247,242,234,.55);line-height:1.7;}
+
+/* ── HOW IT WORKS ── */
+.how{background:#0a0a0a;padding:80px 24px;}
+.steps{max-width:680px;margin:50px auto 0;display:flex;flex-direction:column;gap:0;}
+.step{display:flex;gap:20px;padding:28px 0;border-bottom:1px solid var(--border);}
+.step:last-child{border:none;}
+.step-num{
+  flex-shrink:0;width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,var(--rust),var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;font-size:18px;color:#fff;
+  box-shadow:0 8px 20px rgba(200,68,10,.3);
+}
+.step-content h4{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:6px;}
+.step-content p{font-size:14px;color:rgba(247,242,234,.55);line-height:1.6;}
+
+/* ── PRICING ── */
+.pricing{padding:80px 24px;text-align:center;}
+.price-card{
+  background:linear-gradient(135deg,#111 0%,#161006 100%);
+  border:2px solid rgba(212,168,67,.3);border-radius:24px;
+  padding:48px 36px;max-width:420px;margin:50px auto 0;
+  position:relative;overflow:hidden;
+}
+.price-card::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(212,168,67,.12) 0%,transparent 70%);
+}
+.price-badge{
+  display:inline-block;background:var(--rust);color:#fff;
+  padding:5px 14px;border-radius:20px;font-size:11px;font-weight:700;
+  text-transform:uppercase;letter-spacing:1px;margin-bottom:20px;font-family:'Syne',sans-serif;
+}
+.price-name{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:3px;color:var(--gold);margin-bottom:10px;}
+.price-amount{margin:16px 0 6px;}
+.price-amount .currency{font-size:22px;font-weight:700;vertical-align:top;margin-top:8px;display:inline-block;color:var(--gold);}
+.price-amount .value{font-family:'Bebas Neue',sans-serif;font-size:80px;letter-spacing:-2px;color:var(--white);line-height:1;}
+.price-amount .period{font-size:14px;color:var(--mid);font-weight:400;}
+.price-note{font-size:12px;color:var(--mid);margin-bottom:28px;}
+.price-features{list-style:none;text-align:left;margin-bottom:32px;display:flex;flex-direction:column;gap:10px;}
+.price-features li{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.5;}
+.price-features li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;margin-top:1px;}
+.btn-buy{
+  width:100%;padding:18px;background:linear-gradient(135deg,var(--rust),#e05510);
+  color:#fff;border:none;border-radius:10px;font-family:'Syne',sans-serif;
+  font-size:17px;font-weight:800;cursor:pointer;transition:all .25s;
+  text-decoration:none;display:block;letter-spacing:.5px;
+  box-shadow:0 12px 30px rgba(200,68,10,.35);
+}
+.btn-buy:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(200,68,10,.45);}
+.guarantee{max-width:380px;margin:24px auto 0;font-size:12px;color:var(--mid);line-height:1.6;text-align:center;}
+
+/* ── FAQ ── */
+.faq{background:#0a0a0a;padding:80px 24px;}
+.faq-list{max-width:680px;margin:50px auto 0;}
+.faq-item{border-bottom:1px solid var(--border);}
+.faq-q{
+  width:100%;background:none;border:none;color:var(--white);
+  font-family:'Syne',sans-serif;font-size:15px;font-weight:600;
+  padding:20px 0;text-align:left;cursor:pointer;display:flex;
+  justify-content:space-between;align-items:center;gap:16px;
+}
+.faq-q span{transition:transform .3s;}
+.faq-q.open span{transform:rotate(45deg);}
+.faq-a{font-size:14px;color:rgba(247,242,234,.55);line-height:1.7;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s;}
+.faq-a.open{max-height:200px;padding-bottom:20px;}
+
+/* ── FINAL CTA ── */
+.final-cta{
+  padding:100px 24px;text-align:center;
+  background:radial-gradient(ellipse 80% 60% at 50% 50%, rgba(200,68,10,.15) 0%, transparent 70%);
+}
+.final-cta h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,8vw,80px);letter-spacing:3px;margin-bottom:16px;}
+.final-cta h2 em{color:var(--gold);font-style:normal;}
+.final-cta p{font-size:16px;color:rgba(247,242,234,.55);margin-bottom:36px;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.6;}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--border);padding:30px 24px;text-align:center;font-size:12px;color:var(--mid);}
+footer strong{color:var(--gold);font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;}
+
+/* ── STICKY MOBILE CTA ── */
+.sticky-cta{
+  display:none;position:fixed;bottom:0;left:0;right:0;z-index:100;
+  background:rgba(7,7,7,.95);backdrop-filter:blur(12px);
+  border-top:1px solid var(--border);padding:12px 20px;
+  flex-direction:column;align-items:center;gap:4px;
+}
+.sticky-cta-price{font-size:11px;color:var(--mid);}
+.sticky-cta-price strong{color:var(--gold);}
+
+@media(max-width:768px){
+  .sticky-cta{display:flex;}
+  .sticky-cta .btn-cta{width:100%;justify-content:center;font-size:15px;padding:14px;}
+  .phone-mockup:nth-child(2),.phone-mockup:nth-child(3){display:none;}
+  .hero{padding-bottom:100px;}
+}
+@media(max-width:480px){
+  .features-grid{grid-template-columns:1fr;}
+  .forwhom-grid{grid-template-columns:1fr 1fr;}
+  .price-card{padding:32px 20px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Agendio</div>
+  <a href="#comprar" class="nav-cta">Começar agora →</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-tag">🚀 Sistema de Agendamento Online</div>
+  <h1>Seus clientes<br>agendam.<br><em>24 horas.</em></h1>
+  <p class="hero-sub">Chega de WhatsApp fora de hora. O Agendio coloca sua agenda na internet — seus clientes marcam sozinhos, você foca no que sabe fazer.</p>
+  <div class="hero-btns">
+    <a href="#comprar" class="btn-cta">📅 Quero meu Agendio <span style="font-size:13px;opacity:.8;">por R$29/mês</span></a>
+    <a href="#como-funciona" class="btn-secondary">Ver como funciona</a>
+  </div>
+  <div class="hero-scroll">↓ rolar</div>
+</section>
+
+<!-- ── MOCKUP ── -->
+<div class="mockup-strip">
+  <div class="phone-mockup">
+    <div class="phone-notch"></div>
+    <div class="phone-screen">
+      <div class="ps-header"><div class="ps-logo">Agendio</div><span style="font-size:8px;color:#555;border:1px solid #2a2a2a;padding:2px 6px;border-radius:4px;">Admin</span></div>
+      <div class="ps-hero">
+        <div class="ps-shop">Barbearia do João</div>
+        <div class="ps-name">João Silva — Barbeiro</div>
+        <div class="ps-open"><div class="ps-dot"></div>Aberto agora</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:10px;">
+          <div style="background:#111;border-radius:5px;padding:5px;text-align:center;font-size:8px;color:#666;"><div style="color:#ccc;font-size:9px;font-weight:600;">Seg</div>4 livres</div>
+          <div style="background:#111;border-radius:5px;padding:5px;text-align:center;font-size:8px;color:#666;"><div style="color:#ccc;font-size:9px;font-weight:600;">Ter</div>6 livres</div>
+          <div style="background:#111;border-radius:5px;padding:5px;text-align:center;font-size:8px;color:#666;"><div style="color:#ccc;font-size:9px;font-weight:600;">Qua</div>2 livres</div>
+        </div>
+        <div style="background:var(--rust);color:#fff;border:none;border-radius:5px;padding:6px;width:100%;font-size:9px;font-weight:700;margin-top:8px;text-align:center;">📅 Agendar Agora</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phone-mockup">
+    <div class="phone-notch"></div>
+    <div class="phone-screen">
+      <div class="ps-header"><div class="ps-logo">Agendio</div></div>
+      <div style="padding:4px 0 8px;font-size:10px;color:#888;">Escolha o Horário</div>
+      <div style="font-size:12px;font-weight:700;color:var(--gold);margin-bottom:8px;">SEGUNDA, 24 MAR</div>
+      <div class="ps-slot-grid">
+        <div class="ps-slot">09:00</div>
+        <div class="ps-slot sel">10:00</div>
+        <div class="ps-slot">11:00</div>
+        <div class="ps-slot">14:00</div>
+        <div class="ps-slot">15:00</div>
+        <div class="ps-slot">16:00</div>
+      </div>
+      <div class="ps-btn" style="margin-top:8px;">Continuar →</div>
+      <div style="margin-top:10px;background:#0a1a0e;border:1px solid #1a3a22;border-radius:6px;padding:7px 8px;">
+        <div style="font-size:8px;color:#1a9a56;font-weight:700;">✅ AGENDADO!</div>
+        <div style="font-size:8px;color:#888;margin-top:2px;">Segunda 24/03 às 10:00</div>
+        <div style="font-size:8px;color:#444;margin-top:4px;">Código: <span style="color:var(--gold);font-family:'Bebas Neue',sans-serif;letter-spacing:2px;">B7F2</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phone-mockup">
+    <div class="phone-notch"></div>
+    <div class="phone-screen">
+      <div class="ps-header"><div class="ps-logo">Agendio</div><span style="font-size:8px;color:#1a9a56;">Painel</span></div>
+      <div style="font-size:9px;color:#555;margin-bottom:8px;">📋 AGENDA — SEG 24</div>
+      <div style="background:#1a1a1a;border-radius:6px;padding:8px;border-left:3px solid var(--rust);margin-bottom:5px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:14px;color:var(--gold);">10:00</div>
+        <div style="font-size:10px;font-weight:600;margin-top:1px;">Carlos Mendes</div>
+        <div style="font-size:8px;color:#555;">📱 11 98765-4321</div>
+        <div style="display:flex;justify-content:flex-end;margin-top:5px;gap:4px;">
+          <span style="font-size:8px;color:var(--wa);">📲 Lembrete</span>
+          <span style="background:#1a4a28;color:#1a9a56;font-size:8px;padding:2px 6px;border-radius:4px;font-weight:600;">✓ Chegou</span>
+        </div>
+      </div>
+      <div style="background:#1a1a1a;border-radius:6px;padding:8px;border-left:3px solid var(--rust);margin-bottom:5px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:14px;color:var(--gold);">11:00</div>
+        <div style="font-size:10px;font-weight:600;margin-top:1px;">Ana Paula Lima</div>
+        <div style="font-size:8px;color:#555;">📱 11 91234-5678</div>
+        <div style="display:flex;justify-content:flex-end;margin-top:5px;">
+          <span style="background:#2a2a08;color:var(--gold);font-size:8px;padding:2px 6px;border-radius:4px;animation:blink-anim 1s infinite;">⏱ 8:32</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<style>@keyframes blink-anim{0%,100%{opacity:1}50%{opacity:.4}}</style>
+
+<!-- ── FOR WHO ── -->
+<section class="forwhom">
+  <div class="container" style="text-align:center;">
+    <div class="section-tag">Para quem é o Agendio?</div>
+    <h2 class="section-title">Qualquer profissional<br>que depende de horários</h2>
+    <div class="forwhom-grid">
+      <div class="forwhom-card"><div class="forwhom-icon">💈</div><div class="forwhom-label">Barbearia</div><div class="forwhom-sub">Barber shops</div></div>
+      <div class="forwhom-card"><div class="forwhom-icon">💇</div><div class="forwhom-label">Salão de Beleza</div><div class="forwhom-sub">Cabeleireiros</div></div>
+      <div class="forwhom-card"><div class="forwhom-icon">🏥</div><div class="forwhom-label">Clínica</div><div class="forwhom-sub">Saúde & bem-estar</div></div>
+      <div class="forwhom-card"><div class="forwhom-icon">🎨</div><div class="forwhom-label">Tattoo Studio</div><div class="forwhom-sub">Estúdios de tatuagem</div></div>
+      <div class="forwhom-card"><div class="forwhom-icon">💅</div><div class="forwhom-label">Manicure</div><div class="forwhom-sub">Nail designers</div></div>
+      <div class="forwhom-card"><div class="forwhom-icon">💪</div><div class="forwhom-label">Personal Trainer</div><div class="forwhom-sub">Professores de academia</div></div>
+      <div class="forwhom-card"><div class="forwhom-icon">✨</div><div class="forwhom-label">Estética</div><div class="forwhom-sub">Estetas & esteticistas</div></div>
+      <div class="forwhom-card"><div class="forwhom-icon">🏪</div><div class="forwhom-label">Outros</div><div class="forwhom-sub">Qualquer negócio</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES ── -->
+<section class="features">
+  <div class="container">
+    <div style="text-align:center;">
+      <div class="section-tag">Funcionalidades</div>
+      <h2 class="section-title">Tudo que você precisa,<br>nada que você não precisa</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon">📅</div><div class="feature-title">Agendamento 24h</div><div class="feature-desc">Seus clientes agendam a qualquer hora, mesmo quando você está dormindo ou atendendo outro cliente.</div></div>
+      <div class="feature-card"><div class="feature-icon">☁️</div><div class="feature-title">Dados na Nuvem</div><div class="feature-desc">Login com Google. Seus agendamentos ficam salvos e acessíveis de qualquer celular ou computador.</div></div>
+      <div class="feature-card"><div class="feature-icon">📲</div><div class="feature-title">Integração WhatsApp</div><div class="feature-desc">Clientes recebem confirmação via WhatsApp. Você envia lembretes manuais com um clique.</div></div>
+      <div class="feature-card"><div class="feature-icon">⚡</div><div class="feature-title">Regra dos 10 Minutos</div><div class="feature-desc">Cliente não chegou? Após 10 minutos do horário, o sistema libera automaticamente para outro cliente agendar.</div></div>
+      <div class="feature-card"><div class="feature-icon">🔑</div><div class="feature-title">Código de Cancelamento</div><div class="feature-desc">O cliente recebe um código único para cancelar o agendamento pelo site, sem precisar te chamar.</div></div>
+      <div class="feature-card"><div class="feature-icon">🔒</div><div class="feature-title">Bloqueio de Emergência</div><div class="feature-desc">Surgiu um imprevisto? Bloqueie a agenda em um clique e avise os clientes com o banner automático.</div></div>
+      <div class="feature-card"><div class="feature-icon">🚫</div><div class="feature-title">Folgas e Feriados</div><div class="feature-desc">Configure dias específicos de folga. O sistema bloqueia automaticamente sem você precisar ficar monitorando.</div></div>
+      <div class="feature-card"><div class="feature-icon">🔥</div><div class="feature-title">Horários Disponíveis Agora</div><div class="feature-desc">Quando um horário é liberado em cima da hora, aparece em destaque na tela para atrair agendamentos imediatos.</div></div>
+      <div class="feature-card"><div class="feature-icon">⚙️</div><div class="feature-title">100% Configurável</div><div class="feature-desc">Seus dias, seus horários, sua pausa de almoço, a duração de cada atendimento. Você que manda.</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-line"></div>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="how" id="como-funciona">
+  <div class="container">
+    <div style="text-align:center;">
+      <div class="section-tag">Como funciona</div>
+      <h2 class="section-title">Pronto em minutos,<br>funcionando para sempre</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>Você assina e recebe o link</h4>
+          <p>Após a compra na Kiwify, você recebe o link do seu sistema Agendio no e-mail, na hora.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>Entra com sua conta Google</h4>
+          <p>Abre o link, clica em "Entrar com Google" e já está logado. Zero complicação, seus dados ficam salvos na nuvem.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>Configura seu negócio em 2 minutos</h4>
+          <p>O assistente de configuração te guia: tipo de negócio, nome, horários de trabalho, duração dos atendimentos. Simples assim.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>Compartilha o link com seus clientes</h4>
+          <p>Manda no WhatsApp, coloca no Instagram, cola no perfil do Google Meu Negócio. Seu link é permanente e personalizado.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h4>Clientes agendam. Você trabalha.</h4>
+          <p>A partir daí, seus clientes agendam sozinhos 24h por dia. Você vê tudo no painel, confirma chegadas e gerencia sua agenda.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING ── -->
+<section class="pricing" id="comprar">
+  <div class="container">
+    <div class="section-tag">Preço</div>
+    <h2 class="section-title">Um plano simples.<br>Sem surpresas.</h2>
+    <div class="price-card">
+      <div class="price-badge">🔥 Mais popular</div>
+      <div class="price-name">Agendio Mensal</div>
+      <div class="price-amount">
+        <span class="currency">R$</span><span class="value">29</span><span class="period">/mês</span>
+      </div>
+      <div class="price-note">Cancele quando quiser • Sem contrato mínimo</div>
+      <ul class="price-features">
+        <li>Agendamentos ilimitados</li>
+        <li>Login com Google (dados na nuvem)</li>
+        <li>Painel administrativo completo</li>
+        <li>Integração com WhatsApp</li>
+        <li>Regra dos 10 minutos (no-show automático)</li>
+        <li>Bloqueio de emergência</li>
+        <li>Código de cancelamento para clientes</li>
+        <li>Funciona em qualquer celular ou computador</li>
+        <li>Suporte por WhatsApp</li>
+      </ul>
+      <a href="SEU_LINK_DA_KIWIFY_AQUI" class="btn-buy">Assinar agora por R$29/mês →</a>
+    </div>
+    <div class="guarantee">🛡️ <strong style="color:var(--white);">7 dias de garantia.</strong> Se não gostar por qualquer motivo, devolvemos 100% do valor sem perguntas.</div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section class="faq">
+  <div class="container">
+    <div style="text-align:center;">
+      <div class="section-tag">Dúvidas frequentes</div>
+      <h2 class="section-title">Perguntas e respostas</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Preciso saber de tecnologia para usar? <span>+</span></button>
+        <div class="faq-a">Não. O sistema foi criado exatamente para quem não tem conhecimento técnico. Você entra com o Google, responde 3 perguntas sobre seu negócio, e está pronto. Se tiver dúvida, tem suporte pelo WhatsApp.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Os meus dados ficam seguros? <span>+</span></button>
+        <div class="faq-a">Sim. Os dados ficam armazenados no Firebase do Google — a mesma infraestrutura que o Google usa para os próprios serviços. Nenhum dado fica no seu celular, então se trocar de dispositivo não perde nada.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Meus clientes precisam baixar algum app? <span>+</span></button>
+        <div class="faq-a">Não. O Agendio é acessado pelo navegador (Chrome, Safari, etc.) pelo celular ou computador. Nenhum app para baixar, nem cadastro — o cliente acessa o link, escolhe o horário e pronto.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Posso usar para vários serviços ou só um? <span>+</span></button>
+        <div class="faq-a">Na versão atual, cada conta é para um profissional com uma agenda. Se você oferece vários serviços com durações diferentes, basta configurar a duração padrão do atendimento nas configurações.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">O que acontece se eu cancelar a assinatura? <span>+</span></button>
+        <div class="faq-a">Você perde o acesso ao sistema. Os agendamentos que já existem ficam salvos e você pode solicitar um backup antes de cancelar. Não tem multa nem período mínimo.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Posso usar em mais de um dispositivo? <span>+</span></button>
+        <div class="faq-a">Sim! Como os dados ficam na nuvem, você pode entrar com a mesma conta Google no celular, tablet ou computador e ter tudo sincronizado em tempo real.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FINAL CTA ── -->
+<section class="final-cta">
+  <div class="container">
+    <h2>Pare de perder<br>clientes para a<br><em>concorrência.</em></h2>
+    <p>Enquanto você responde mensagem no WhatsApp, seu concorrente já tem um link de agendamento funcionando 24h. Por R$29 por mês, não tem desculpa.</p>
+    <a href="SEU_LINK_DA_KIWIFY_AQUI" class="btn-cta" style="font-size:17px;padding:18px 38px;">📅 Quero o Agendio agora →</a>
+  </div>
+</section>
+
+<footer>
+  <strong>Agendio</strong>
+  <p style="margin-top:10px;">Sistema de Agendamento Online • Todos os direitos reservados</p>
+  <p style="margin-top:6px;"><a href="SEU_LINK_DA_KIWIFY_AQUI" style="color:var(--mid);text-decoration:none;">Política de Privacidade</a> · <a href="SEU_LINK_DA_KIWIFY_AQUI" style="color:var(--mid);text-decoration:none;">Termos de Uso</a></p>
+</footer>
+
+<!-- ── STICKY MOBILE CTA ── -->
+<div class="sticky-cta">
+  <div class="sticky-cta-price">Sistema de agendamento completo por <strong>R$29/mês</strong></div>
+  <a href="SEU_LINK_DA_KIWIFY_AQUI" class="btn-cta">📅 Assinar agora →</a>
+</div>
+
+<script>
+function toggleFaq(btn){
+  const answer = btn.nextElementSibling;
+  const isOpen = answer.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(a=>a.classList.remove('open'));
+  document.querySelectorAll('.faq-q').forEach(q=>q.classList.remove('open'));
+  if(!isOpen){ answer.classList.add('open'); btn.classList.add('open'); }
+}
+
+// Smooth reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){ e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.feature-card,.forwhom-card,.step').forEach(el => {
+  el.style.opacity='0';
+  el.style.transform='translateY(20px)';
+  el.style.transition='opacity .5s ease, transform .5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
